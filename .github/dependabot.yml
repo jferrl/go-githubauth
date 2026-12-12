@@ -8,3 +8,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # init and analyze must run the same version, so bump them in one PR.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
