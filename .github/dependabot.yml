@@ -13,3 +13,7 @@ updates:
       codeql-action:
         patterns:
           - "github/codeql-action*"
+    # codeql-action ships a release almost every week; take only majors.
+    ignore:
+      - dependency-name: "github/codeql-action*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
