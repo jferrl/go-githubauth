@@ -8,3 +8,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # init and analyze must run the same version, so bump them in one PR.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
+    # codeql-action ships a release almost every week; take only majors.
+    ignore:
+      - dependency-name: "github/codeql-action*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
